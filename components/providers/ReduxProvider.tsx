@@ -1,0 +1,25 @@
+'use client';
+
+import { useRef } from 'react';
+import { Provider } from 'react-redux';
+import { makeStore, AppStore } from '@/store';
+
+/**
+ * Redux Provider wrapper component
+ * Creates a store instance and provides it to the app
+ */
+export default function ReduxProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const storeRef = useRef<AppStore | null>(null);
+  
+  if (!storeRef.current) {
+    // Create the store instance once
+    storeRef.current = makeStore();
+  }
+
+  return <Provider store={storeRef.current}>{children}</Provider>;
+}
+
